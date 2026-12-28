@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 💬 Questions & ideas
+    url: https://github.com/clharrysmith611/Music_Player/discussions
+    about: Ask questions or share ideas in GitHub Discussions.
+  - name: 🔒 Report a security vulnerability
+    url: https://github.com/clharrysmith611/Music_Player/security/advisories/new
+    about: Please report security issues privately rather than opening a public issue.

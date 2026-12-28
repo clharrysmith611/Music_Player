@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Determine version from tag
+        shell: pwsh
+        run: |
+          $version = '${{ github.ref_name }}'.TrimStart('v')
+          "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Releasing version $version"
+
+      - name: Publish binaries
+        shell: pwsh
+        run: |
+          $project = 'MusicPlayer/MusicPlayer.csproj'
+          $common  = @('--configuration', 'Release', "-p:Version=$env:VERSION", '-p:DebugType=None', '-p:DebugSymbols=false')
+          $single  = @('--self-contained', 'true', '-p:PublishSingleFile=true', '-p:IncludeNativeLibrariesForSelfExtract=true', '-p:EnableCompressionInSingleFile=true')
+
+          dotnet publish $project @common --runtime win-x64   @single --output dist/win-x64
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet publish $project @common --runtime win-arm64 @single --output dist/win-arm64
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet publish $project @common --runtime win-x64 --self-contained false --output dist/framework-dependent
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+          foreach ($dir in 'win-x64', 'win-arm64', 'framework-dependent') {
+            Copy-Item LICENSE, README.md "dist/$dir/"
+          }
+
+          Compress-Archive -Path dist/win-x64/*             -DestinationPath "MusicPlayer-v$env:VERSION-win-x64.zip"
+          Compress-Archive -Path dist/win-arm64/*           -DestinationPath "MusicPlayer-v$env:VERSION-win-arm64.zip"
+          Compress-Archive -Path dist/framework-dependent/* -DestinationPath "MusicPlayer-v$env:VERSION-win-x64-framework-dependent.zip"
+
+          Get-ChildItem *.zip | Get-FileHash -Algorithm SHA256 |
+            ForEach-Object { "{0}  {1}" -f $_.Hash.ToLowerInvariant(), (Split-Path $_.Path -Leaf) } |
+            Set-Content -Path SHA256SUMS.txt -Encoding ascii
+          Get-Content SHA256SUMS.txt
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v3
+        with:
+          name: Music Player ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            MusicPlayer-*.zip
+            SHA256SUMS.txt
+          body: |
+            ## Downloads
+
+            | File | Who it's for |
+            |------|--------------|
+            | `MusicPlayer-${{ github.ref_name }}-win-x64.zip` | **Most users.** Self-contained single EXE for 64-bit Windows 10/11 — no .NET install required. |
+            | `MusicPlayer-${{ github.ref_name }}-win-arm64.zip` | Self-contained build for Windows on ARM (Snapdragon / Surface Pro X, etc.). |
+            | `MusicPlayer-${{ github.ref_name }}-win-x64-framework-dependent.zip` | Small download; requires the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0). |
+
+            Unzip anywhere and run `MusicPlayer.exe`. Verify downloads with `SHA256SUMS.txt`.
+
+            See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for full details.

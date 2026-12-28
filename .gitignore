@@ -1,0 +1,86 @@
+## .NET / Visual Studio ignore rules for Music Player
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]64/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+dist/
+
+# Visual Studio / Rider / VS Code user state
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.userprefs
+*.DotSettings.user
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+nuget.exe
+
+# Legacy ClickOnce publish output and installers
+[Pp]ublish/
+PublishScripts/
+*.publishproj
+*.pubxml
+*.publishsettings
+*.application
+setup.exe
+*.zip
+
+# Signing keys and certificates - never commit these
+*.pfx
+*.p12
+*.snk
+*.pvk
+*.cer
+*.key
+
+# Test results / coverage
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+
+# Misc
+*.log
+*.tmp
+*.cache
+*.pdb
+*.ilk
+*.binlog
+~$*
+*~
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Local app data that may be copied for testing
+playlist.json
+!docs/**/playlist.json
