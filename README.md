@@ -98,7 +98,7 @@ The app makes **no network connections** and collects **no telemetry**.
 - **Logarithmic or linear frequency scale** — log mode spreads bass, mids, and treble naturally across the display
 - **Logarithmic (dB-like) or linear amplitude scale**
 - **Frequency range toggle** — full **20 kHz** range or a focused **5 kHz** range for bass/mid-heavy music
-- **↗ Detachable visualizer window** — pop the analyzer out into its own maximized, always-on-top window (great for a second monitor or a party display); settings stay **two-way synchronized** with the main window
+- **📊 Pop Out Visualizer** — one click pops the analyzer out into its own maximized, always-on-top window (great for a second monitor or a party display); settings stay **two-way synchronized** with the main window
 
 ### 🖥️ User interface
 - Clean, resizable `TableLayoutPanel` layout with grouped controls and emoji-labeled buttons
@@ -123,7 +123,7 @@ Grab the latest build from the [**Releases page**](https://github.com/clharrysmi
 1. Download the ZIP for your system.
 2. *(Optional)* Verify the download against `SHA256SUMS.txt`:
    ```powershell
-   Get-FileHash .\MusicPlayer-v2.0.0-win-x64.zip -Algorithm SHA256
+   Get-FileHash .\MusicPlayer-v2.1.0-win-x64.zip -Algorithm SHA256
    ```
 3. Right-click the ZIP → **Properties** → tick **Unblock** (if shown) → **OK**.
 4. Extract it anywhere (e.g. `C:\Apps\MusicPlayer`) and run **`MusicPlayer.exe`**.
@@ -198,7 +198,7 @@ the codecs installed on your PC (Windows "N" editions need the
 | **Log Frequency Scale** | ✅ On: bands are spaced logarithmically (musical, bass gets more room). Off: linear spacing. |
 | **Log Amplitude Scale** | ✅ On: dB-like response that shows quiet detail. Off: linear amplitude. |
 | **High Frequency (20kHz)** | ✅ On: show 0–20 kHz. Off: zoom into 0–5 kHz. |
-| **↗** (detach) | Open the visualizer in a separate maximized, always-on-top window. Close it any time; the embedded analyzer keeps running. |
+| 📊 **Pop Out Visualizer ↗** | Open the visualizer in a separate maximized, always-on-top window. Close it any time; the embedded analyzer keeps running. |
 
 ### Playlist behavior
 
@@ -490,7 +490,7 @@ update to Visual Studio 2026.
 
 **Does it read ID3 tags / album art?** Not yet — titles come from file names. It's on the [roadmap](#-roadmap).
 
-**Why are there two spectrum analyzers?** The second one is the optional pop-out window (**↗**), perfect for a
+**Why are there two spectrum analyzers?** The second one is the optional pop-out window (**📊 Pop Out Visualizer**), perfect for a
 second monitor, TV, or projector.
 
 ---
@@ -528,7 +528,13 @@ Found a security problem? Please follow the [**Security Policy**](SECURITY.md) a
 
 ## 📝 Changelog
 
-See [**CHANGELOG.md**](CHANGELOG.md) for a detailed history. Highlights of **v2.0.0**:
+See [**CHANGELOG.md**](CHANGELOG.md) for a detailed history. Highlights of **v2.1.0**:
+
+- In-app **Documentation** link that opens this README on GitHub
+- Prominent **📊 Pop Out Visualizer** button
+- Larger, centered startup window so every control is visible
+
+Highlights of **v2.0.0**:
 
 - Migrated from .NET Framework 4.8 to **.NET 10 LTS**
 - Upgraded to **NAudio 3.4.0**

@@ -11,6 +11,8 @@ namespace MusicPlayer
 {
     public partial class Music_Player_Main_Form : Form
     {
+        private const string DocumentationUrl = "https://github.com/clharrysmith611/Music_Player/blob/main/README.md";
+
         private readonly string playlistFilePath;
         private readonly AudioService audioService;
         private readonly System.Windows.Forms.Timer updateTimer;
@@ -505,6 +507,20 @@ namespace MusicPlayer
             }
         }
 
+        private void DocsLinkLabel_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(DocumentationUrl) { UseShellExecute = true });
+                docsLinkLabel.LinkVisited = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Unable to open the documentation in your browser.\n\n{DocumentationUrl}\n\n{ex.Message}",
+                    "Open Documentation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
         private void PlayListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             // Ignore programmatic selection changes to prevent reentrant calls
@@ -524,7 +540,22 @@ namespace MusicPlayer
 
         private void Music_Player_Main_Form_Load(object sender, EventArgs e)
         {
+            FitToWorkingArea();
             statusLabel.Text = $"Ready - {playlist.Items.Count} songs loaded";
+        }
+
+        /// <summary>
+        /// Keeps the (DPI-scaled) startup size within the current screen so every control is visible on small displays.
+        /// </summary>
+        private void FitToWorkingArea()
+        {
+            System.Drawing.Rectangle area = Screen.FromControl(this).WorkingArea;
+            if (Width <= area.Width && Height <= area.Height)
+                return;
+
+            MinimumSize = new System.Drawing.Size(Math.Min(MinimumSize.Width, area.Width), Math.Min(MinimumSize.Height, area.Height));
+            Size = new System.Drawing.Size(Math.Min(Width, area.Width), Math.Min(Height, area.Height));
+            Location = new System.Drawing.Point(area.Left + (area.Width - Width) / 2, area.Top + (area.Height - Height) / 2);
         }
 
         private void Music_Player_Main_Form_FormClosing(object sender, FormClosingEventArgs e)

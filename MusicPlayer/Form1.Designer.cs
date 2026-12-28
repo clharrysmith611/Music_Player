@@ -41,7 +41,10 @@
             this.clearButton = new System.Windows.Forms.Button();
             this.importButton = new System.Windows.Forms.Button();
             this.exportButton = new System.Windows.Forms.Button();
+            this.docsLinkLabel = new System.Windows.Forms.LinkLabel();
             this.visualizerGroupBox = new System.Windows.Forms.GroupBox();
+            this.visualizerHeaderLayout = new System.Windows.Forms.TableLayoutPanel();
+            this.visualizerOptionsFlow = new System.Windows.Forms.FlowLayoutPanel();
             this.logFrequencyCheckBox = new System.Windows.Forms.CheckBox();
             this.logAmplitudeCheckBox = new System.Windows.Forms.CheckBox();
             this.highFreqCheckBox = new System.Windows.Forms.CheckBox();
@@ -67,6 +70,8 @@
             this.controlsGroupBox.SuspendLayout();
             this.controlsTableLayout.SuspendLayout();
             this.visualizerGroupBox.SuspendLayout();
+            this.visualizerHeaderLayout.SuspendLayout();
+            this.visualizerOptionsFlow.SuspendLayout();
             this.playbackGroupBox.SuspendLayout();
             this.playbackTableLayout.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.volumeTrackBar)).BeginInit();
@@ -86,10 +91,10 @@
             this.mainTableLayout.Location = new System.Drawing.Point(0, 0);
             this.mainTableLayout.Name = "mainTableLayout";
             this.mainTableLayout.RowCount = 3;
-            this.mainTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 60F));
+            this.mainTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.mainTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 300F));
-            this.mainTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 40F));
-            this.mainTableLayout.Size = new System.Drawing.Size(1200, 700);
+            this.mainTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 222F));
+            this.mainTableLayout.Size = new System.Drawing.Size(1500, 920);
             this.mainTableLayout.TabIndex = 0;
             // 
             // playlistGroupBox
@@ -143,10 +148,11 @@
             this.controlsTableLayout.Controls.Add(this.clearButton, 0, 5);
             this.controlsTableLayout.Controls.Add(this.importButton, 0, 6);
             this.controlsTableLayout.Controls.Add(this.exportButton, 0, 7);
+            this.controlsTableLayout.Controls.Add(this.docsLinkLabel, 0, 8);
             this.controlsTableLayout.Dock = System.Windows.Forms.DockStyle.Fill;
             this.controlsTableLayout.Location = new System.Drawing.Point(3, 22);
             this.controlsTableLayout.Name = "controlsTableLayout";
-            this.controlsTableLayout.RowCount = 8;
+            this.controlsTableLayout.RowCount = 9;
             this.controlsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
             this.controlsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
             this.controlsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
@@ -155,6 +161,7 @@
             this.controlsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
             this.controlsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
             this.controlsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 12.5F));
+            this.controlsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.controlsTableLayout.Size = new System.Drawing.Size(348, 449);
             this.controlsTableLayout.TabIndex = 0;
             // 
@@ -254,13 +261,21 @@
             this.exportButton.UseVisualStyleBackColor = true;
             this.exportButton.Click += new System.EventHandler(this.ExportButton_Click);
             // 
+            // docsLinkLabel
+            // 
+            this.docsLinkLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.docsLinkLabel.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.docsLinkLabel.Name = "docsLinkLabel";
+            this.docsLinkLabel.TabIndex = 8;
+            this.docsLinkLabel.TabStop = true;
+            this.docsLinkLabel.Text = "📖 Documentation (README on GitHub)";
+            this.docsLinkLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.docsLinkLabel.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.DocsLinkLabel_LinkClicked);
+            // 
             // visualizerGroupBox
             // 
             this.visualizerGroupBox.Controls.Add(this.spectrumAnalyzer);
-            this.visualizerGroupBox.Controls.Add(this.logFrequencyCheckBox);
-            this.visualizerGroupBox.Controls.Add(this.logAmplitudeCheckBox);
-            this.visualizerGroupBox.Controls.Add(this.highFreqCheckBox);
-            this.visualizerGroupBox.Controls.Add(this.detachSpectrumButton);
+            this.visualizerGroupBox.Controls.Add(this.visualizerHeaderLayout);
             this.visualizerGroupBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.visualizerGroupBox.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.visualizerGroupBox.Location = new System.Drawing.Point(3, 333);
@@ -270,13 +285,44 @@
             this.visualizerGroupBox.TabStop = false;
             this.visualizerGroupBox.Text = "Audio Visualizer";
             // 
+            // visualizerHeaderLayout
+            // 
+            this.visualizerHeaderLayout.AutoSize = true;
+            this.visualizerHeaderLayout.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.visualizerHeaderLayout.ColumnCount = 2;
+            this.visualizerHeaderLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.visualizerHeaderLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.visualizerHeaderLayout.Controls.Add(this.visualizerOptionsFlow, 0, 0);
+            this.visualizerHeaderLayout.Controls.Add(this.detachSpectrumButton, 1, 0);
+            this.visualizerHeaderLayout.Dock = System.Windows.Forms.DockStyle.Top;
+            this.visualizerHeaderLayout.Location = new System.Drawing.Point(3, 22);
+            this.visualizerHeaderLayout.Name = "visualizerHeaderLayout";
+            this.visualizerHeaderLayout.RowCount = 1;
+            this.visualizerHeaderLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.visualizerHeaderLayout.Size = new System.Drawing.Size(828, 50);
+            this.visualizerHeaderLayout.TabIndex = 1;
+            // 
+            // visualizerOptionsFlow
+            // 
+            this.visualizerOptionsFlow.AutoSize = true;
+            this.visualizerOptionsFlow.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.visualizerOptionsFlow.Controls.Add(this.logFrequencyCheckBox);
+            this.visualizerOptionsFlow.Controls.Add(this.logAmplitudeCheckBox);
+            this.visualizerOptionsFlow.Controls.Add(this.highFreqCheckBox);
+            this.visualizerOptionsFlow.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.visualizerOptionsFlow.Location = new System.Drawing.Point(0, 0);
+            this.visualizerOptionsFlow.Margin = new System.Windows.Forms.Padding(0);
+            this.visualizerOptionsFlow.Name = "visualizerOptionsFlow";
+            this.visualizerOptionsFlow.Size = new System.Drawing.Size(578, 50);
+            this.visualizerOptionsFlow.TabIndex = 0;
+            // 
             // logFrequencyCheckBox
             // 
             this.logFrequencyCheckBox.AutoSize = true;
             this.logFrequencyCheckBox.Checked = true;
             this.logFrequencyCheckBox.CheckState = System.Windows.Forms.CheckState.Checked;
             this.logFrequencyCheckBox.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.logFrequencyCheckBox.Location = new System.Drawing.Point(15, 28);
+            this.logFrequencyCheckBox.Margin = new System.Windows.Forms.Padding(6, 8, 10, 8);
             this.logFrequencyCheckBox.Name = "logFrequencyCheckBox";
             this.logFrequencyCheckBox.Size = new System.Drawing.Size(175, 24);
             this.logFrequencyCheckBox.TabIndex = 1;
@@ -290,7 +336,7 @@
             this.logAmplitudeCheckBox.Checked = true;
             this.logAmplitudeCheckBox.CheckState = System.Windows.Forms.CheckState.Checked;
             this.logAmplitudeCheckBox.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.logAmplitudeCheckBox.Location = new System.Drawing.Point(280, 28);
+            this.logAmplitudeCheckBox.Margin = new System.Windows.Forms.Padding(6, 8, 10, 8);
             this.logAmplitudeCheckBox.Name = "logAmplitudeCheckBox";
             this.logAmplitudeCheckBox.Size = new System.Drawing.Size(180, 24);
             this.logAmplitudeCheckBox.TabIndex = 2;
@@ -304,7 +350,7 @@
             this.highFreqCheckBox.Checked = true;
             this.highFreqCheckBox.CheckState = System.Windows.Forms.CheckState.Checked;
             this.highFreqCheckBox.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.highFreqCheckBox.Location = new System.Drawing.Point(550, 28);
+            this.highFreqCheckBox.Margin = new System.Windows.Forms.Padding(6, 8, 10, 8);
             this.highFreqCheckBox.Name = "highFreqCheckBox";
             this.highFreqCheckBox.Size = new System.Drawing.Size(190, 24);
             this.highFreqCheckBox.TabIndex = 3;
@@ -314,28 +360,37 @@
             // 
             // detachSpectrumButton
             // 
-            this.detachSpectrumButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.detachSpectrumButton.Font = new System.Drawing.Font("Segoe UI Symbol", 11F);
-            this.detachSpectrumButton.Location = new System.Drawing.Point(796, 24);
+            this.detachSpectrumButton.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.detachSpectrumButton.AutoSize = true;
+            this.detachSpectrumButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(215)))));
+            this.detachSpectrumButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.detachSpectrumButton.FlatAppearance.BorderSize = 0;
+            this.detachSpectrumButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(84)))), ((int)(((byte)(153)))));
+            this.detachSpectrumButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(99)))), ((int)(((byte)(177)))));
+            this.detachSpectrumButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.detachSpectrumButton.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.detachSpectrumButton.ForeColor = System.Drawing.Color.White;
+            this.detachSpectrumButton.Location = new System.Drawing.Point(584, 5);
+            this.detachSpectrumButton.Margin = new System.Windows.Forms.Padding(6, 3, 3, 3);
+            this.detachSpectrumButton.MinimumSize = new System.Drawing.Size(240, 40);
             this.detachSpectrumButton.Name = "detachSpectrumButton";
-            this.detachSpectrumButton.Size = new System.Drawing.Size(32, 32);
+            this.detachSpectrumButton.Padding = new System.Windows.Forms.Padding(8, 0, 8, 0);
+            this.detachSpectrumButton.Size = new System.Drawing.Size(240, 40);
             this.detachSpectrumButton.TabIndex = 4;
-            this.detachSpectrumButton.Text = "↗";
-            this.detachSpectrumButton.UseVisualStyleBackColor = true;
+            this.detachSpectrumButton.Text = "📊  Pop Out Visualizer  ↗";
+            this.detachSpectrumButton.UseVisualStyleBackColor = false;
             this.detachSpectrumButton.Click += new System.EventHandler(this.DetachSpectrumButton_Click);
             // 
             // spectrumAnalyzer
             // 
-            this.spectrumAnalyzer.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.spectrumAnalyzer.BackColor = System.Drawing.Color.Black;
             this.spectrumAnalyzer.BarColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(215)))));
-            this.spectrumAnalyzer.Location = new System.Drawing.Point(3, 65);
+            this.spectrumAnalyzer.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.spectrumAnalyzer.Location = new System.Drawing.Point(3, 72);
             this.spectrumAnalyzer.MinimumSize = new System.Drawing.Size(200, 100);
             this.spectrumAnalyzer.Name = "spectrumAnalyzer";
             this.spectrumAnalyzer.PeakColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
-            this.spectrumAnalyzer.Size = new System.Drawing.Size(828, 223);
+            this.spectrumAnalyzer.Size = new System.Drawing.Size(828, 219);
             this.spectrumAnalyzer.TabIndex = 0;
             // 
             // playbackGroupBox
@@ -514,10 +569,11 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1200, 700);
+            this.ClientSize = new System.Drawing.Size(1500, 920);
             this.Controls.Add(this.mainTableLayout);
-            this.MinimumSize = new System.Drawing.Size(800, 600);
+            this.MinimumSize = new System.Drawing.Size(900, 720);
             this.Name = "Music_Player_Main_Form";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Modern Music Player";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Music_Player_Main_Form_FormClosing);
             this.Load += new System.EventHandler(this.Music_Player_Main_Form_Load);
@@ -527,6 +583,10 @@
             this.controlsTableLayout.ResumeLayout(false);
             this.visualizerGroupBox.ResumeLayout(false);
             this.visualizerGroupBox.PerformLayout();
+            this.visualizerHeaderLayout.ResumeLayout(false);
+            this.visualizerHeaderLayout.PerformLayout();
+            this.visualizerOptionsFlow.ResumeLayout(false);
+            this.visualizerOptionsFlow.PerformLayout();
             this.playbackGroupBox.ResumeLayout(false);
             this.playbackTableLayout.ResumeLayout(false);
             this.playbackTableLayout.PerformLayout();
@@ -551,7 +611,10 @@
         private System.Windows.Forms.Button clearButton;
         private System.Windows.Forms.Button importButton;
         private System.Windows.Forms.Button exportButton;
+        private System.Windows.Forms.LinkLabel docsLinkLabel;
         private System.Windows.Forms.GroupBox visualizerGroupBox;
+        private System.Windows.Forms.TableLayoutPanel visualizerHeaderLayout;
+        private System.Windows.Forms.FlowLayoutPanel visualizerOptionsFlow;
         private System.Windows.Forms.CheckBox logFrequencyCheckBox;
         private System.Windows.Forms.CheckBox logAmplitudeCheckBox;
         private System.Windows.Forms.CheckBox highFreqCheckBox;

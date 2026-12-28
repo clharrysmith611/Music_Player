@@ -6,6 +6,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-28
+
+### Added
+- A **Documentation** link at the bottom of the Playlist Controls panel that opens the project
+  README on GitHub in the default browser.
+
+### Changed
+- The tiny **↗** visualizer detach button is now a prominent, labeled **📊 Pop Out Visualizer ↗** button.
+  The visualizer options wrap onto extra lines on narrow windows instead of overlapping the button.
+- The main window now opens larger and centered, so every control is visible at startup. The Playback
+  Controls panel has a fixed height and is never clipped. On small screens, the startup size is limited
+  to the screen's working area.
+
 ## [2.0.0] - 2026-12-28
 
 First public open-source release.
@@ -43,6 +56,7 @@ First public open-source release.
   with peak-hold indicators, detachable full-screen visualizer, volume/seek controls, and a
   `TableLayoutPanel`-based resizable UI.
 
-[Unreleased]: https://github.com/clharrysmith611/Music_Player/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/clharrysmith611/Music_Player/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/clharrysmith611/Music_Player/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/clharrysmith611/Music_Player/releases/tag/v2.0.0
 [1.0.0]: https://github.com/clharrysmith611/Music_Player
